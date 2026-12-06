@@ -1,0 +1,25 @@
+unit,device,device_days,patient_days,ratio
+3W,central_line_days,3120,25874,0.1206
+3W,urinary_catheter_days,5178,25874,0.2001
+3W,ventilator_days,0,25874,0.0000
+4N,central_line_days,2885,28607,0.1008
+4N,urinary_catheter_days,5124,28607,0.1791
+4N,ventilator_days,0,28607,0.0000
+5N,central_line_days,2777,25133,0.1105
+5N,urinary_catheter_days,4286,25133,0.1705
+5N,ventilator_days,0,25133,0.0000
+MICU,central_line_days,10675,17500,0.6100
+MICU,urinary_catheter_days,12639,17500,0.7222
+MICU,ventilator_days,7398,17500,0.4227
+REHAB,central_line_days,1206,8103,0.1488
+REHAB,urinary_catheter_days,727,8103,0.0897
+REHAB,ventilator_days,0,8103,0.0000
+SICU,central_line_days,8115,14581,0.5565
+SICU,urinary_catheter_days,9842,14581,0.6750
+SICU,ventilator_days,5494,14581,0.3768
+TELE,central_line_days,2368,19321,0.1226
+TELE,urinary_catheter_days,2697,19321,0.1396
+TELE,ventilator_days,0,19321,0.0000
+All units,central_line_days,31146,139119,0.2239
+All units,urinary_catheter_days,40493,139119,0.2911
+All units,ventilator_days,12892,139119,0.0927

@@ -1,0 +1,31 @@
+unit,event_type,predicted_rate
+MICU,CLABSI,1.14
+MICU,CAUTI,1.20
+MICU,VAE,1.87
+MICU,C. diff,7.32
+MICU,MRSA bacteremia,1.00
+SICU,CLABSI,1.14
+SICU,CAUTI,1.39
+SICU,VAE,1.84
+SICU,C. diff,7.73
+SICU,MRSA bacteremia,1.07
+3W,CLABSI,0.92
+3W,CAUTI,1.11
+3W,C. diff,5.53
+3W,MRSA bacteremia,0.84
+4N,CLABSI,0.73
+4N,CAUTI,1.07
+4N,C. diff,5.01
+4N,MRSA bacteremia,0.90
+5N,CLABSI,0.83
+5N,CAUTI,0.99
+5N,C. diff,4.95
+5N,MRSA bacteremia,0.91
+TELE,CLABSI,0.79
+TELE,CAUTI,1.09
+TELE,C. diff,5.32
+TELE,MRSA bacteremia,1.00
+REHAB,CLABSI,0.87
+REHAB,CAUTI,1.12
+REHAB,C. diff,5.33
+REHAB,MRSA bacteremia,0.90

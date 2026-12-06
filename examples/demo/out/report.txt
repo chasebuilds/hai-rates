@@ -1,0 +1,97 @@
+hai-rates report: Synthetic Community Hospital (fictional)
+As of 2026-12-01. Synthetic data only. Modeled on NHSN-style surveillance definitions, not an official implementation. Predicted values are illustrative, not NHSN baselines. Flags are for review.
+
+Summary
+  Period / units                    2024-11 to 2026-10 (24 months), 7 units
+  Events read / counted             244 / 200 (19 present on admission, 25 left out)
+  Denominator rows used             163 of 170
+  Control chart baseline            2024-11 to 2025-10
+  Control charts                    17 computed of 68; 2 with a special-cause signal after the baseline
+  Flags                             45 (26 error, 19 warning)
+
+Hospital rates (all units)
+  Event            Events  Exposure days  Rate        95% CI  Per 10,000 pt days
+  CLABSI               43         31,146  1.38  1.00 to 1.86                3.09
+  CAUTI                46         40,493  1.14  0.83 to 1.52                3.31
+  VAE                  25         12,892  1.94  1.25 to 2.86                1.80
+  C. diff              72        139,119  5.18  4.05 to 6.52                5.18
+  MRSA bacteremia      14        139,119  1.01  0.55 to 1.69                1.01
+
+  Device-associated events (CLABSI, CAUTI, VAE) are per 1,000 device days of the matching device;
+  C. diff and MRSA bacteremia are per 10,000 patient days.
+
+Rates by unit (events / rate)
+  Unit      CLABSI      CAUTI        VAE    C. diff  MRSA bacteremia
+  3W      1 / 0.32   5 / 0.97          -  13 / 5.02         4 / 1.55
+  4N      4 / 1.39   5 / 0.98          -  12 / 4.19         3 / 1.05
+  5N      4 / 1.44   4 / 0.93          -  15 / 5.97         3 / 1.19
+  MICU   25 / 2.34  14 / 1.11  13 / 1.76  13 / 7.43         1 / 0.57
+  REHAB   0 / 0.00   0 / 0.00          -   3 / 3.70         1 / 1.23
+  SICU    7 / 0.86  14 / 1.42  12 / 2.18   6 / 4.11         1 / 0.69
+  TELE    2 / 0.84   4 / 1.48          -  10 / 5.18         1 / 0.52
+
+Device utilization ratio (device days / patient days)
+  Unit       Central line  Urinary catheter  Ventilator
+  3W                0.121             0.200       0.000
+  4N                0.101             0.179       0.000
+  5N                0.110             0.171       0.000
+  MICU              0.610             0.722       0.423
+  REHAB             0.149             0.090       0.000
+  SICU              0.557             0.675       0.377
+  TELE              0.123             0.140       0.000
+  All units         0.224             0.291       0.093
+
+SIR, observed over predicted (exact 95% interval); hospital rows, plus unit rows that signal or cannot be read
+  Unit       Event            Observed  Predicted   SIR             CI              Note
+  MICU       CLABSI                 19       6.03  3.15   1.90 to 4.92           above 1
+  MICU       MRSA bacteremia         1       0.87  1.15   0.03 to 6.38  do not interpret
+  REHAB      CLABSI                  0       0.17  0.00  0.00 to 21.86  do not interpret
+  REHAB      CAUTI                   0       0.39  0.00   0.00 to 9.41  do not interpret
+  REHAB      MRSA bacteremia         0       0.35  0.00  0.00 to 10.56  do not interpret
+  SICU       MRSA bacteremia         1       0.78  1.28   0.03 to 7.16  do not interpret
+  TELE       CLABSI                  1       0.67  1.50   0.04 to 8.35  do not interpret
+  All units  CLABSI                 29      15.04  1.93   1.29 to 2.77           above 1
+  All units  CAUTI                  24      24.00  1.00   0.64 to 1.49                  
+  All units  VAE                    15      12.06  1.24   0.70 to 2.05                  
+  All units  C. diff                35      40.10  0.87   0.61 to 1.21                  
+  All units  MRSA bacteremia         7       6.55  1.07   0.43 to 2.20                  
+
+Quarterly hospital rates (per 1,000 device days; C. diff and MRSA per 10,000 patient days)
+  Quarter  CLABSI  CAUTI   VAE  C. diff  MRSA bacteremia
+  2024Q4     1.66   2.52  1.90     3.65             0.91
+  2025Q1     0.81   1.17  1.25     6.24             1.14
+  2025Q2     0.81   0.40  1.24     5.37             1.19
+  2025Q3     0.73   1.15  1.25     5.62             0.00
+  2025Q4     1.21   0.78  2.45     6.86             1.14
+  2026Q1     0.82   1.38  1.23     4.55             1.14
+  2026Q2     1.38   0.99  1.90     5.72             1.14
+  2026Q3     2.97   1.19  3.60     3.99             1.14
+  2026Q4     4.07   1.20  3.75     1.69             1.69
+
+Special-cause signals after the baseline (11)
+  All units CLABSI u-chart  2026-08  value 4.07 (limits 0.00 to 3.35)  R1 high (adverse), R4 high (adverse)
+  All units CLABSI u-chart  2026-09  value 4.98 (limits 0.00 to 3.37)  R1 high (adverse), R4 high (adverse)
+  All units CLABSI u-chart  2026-10  value 4.07 (limits 0.00 to 3.34)  R1 high (adverse), R4 high (adverse)
+  MICU CLABSI g-chart  2026-09-21  value 9.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-09-27  value 5.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-09-28  value 0.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-10-01  value 2.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-10-22  value 20.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-10-22  value 0.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-10-25  value 2.00 (limits 0.00 to 405.37)  R2 low (adverse)
+  MICU CLABSI g-chart  2026-10-29  value 3.00 (limits 0.00 to 405.37)  R2 low (adverse)
+
+Flags (45)
+  HR001-001  error   events:2  E00001  MRSA bacteremia on 2024-08-09 in 3W: no row for that unit and month; event left out
+  HR001-002  error   events:3  E00002  C. diff on 2024-09-14 in 4N: no row for that unit and month; event left out
+  HR001-003  error   events:167  E00166  MRSA bacteremia on 2026-05-12 in 6S: no row for that unit and month; event left out
+  HR001-004  error   events:193  E00192  CAUTI on 2026-07-20 in 7E: no row for that unit and month; event left out
+  HR002-001  error   denominators:71  REHAB 2025-08  central_line_days 422 over patient_days 379
+  HR002-002  error   denominators:84  TELE 2025-10  central_line_days 892 over patient_days 876
+  HR002-003  error   denominators:85  REHAB 2025-10  central_line_days 418 over patient_days 406
+  HR003-001  error   events:88  E00087  VAE in TELE 2025-09 but ventilator_days is 0; event left out
+  HR003-002  error   events:146  E00145  VAE in 3W 2026-03 but ventilator_days is 0; event left out
+  HR003-003  error   events:180  E00179  VAE in REHAB 2026-06 but ventilator_days is 0; event left out
+  HR004-001  warning events:243  E00215  event id already used on line 216; this row is left out
+  HR004-002  warning events:244  E00162  event id already used on line 163; this row is left out
+  ... 33 more (use the flags command)

@@ -1,0 +1,24 @@
+org_name = "Synthetic Community Hospital (fictional)"
+as_of = 2026-12-01             # events after this date are left out (HR008)
+
+[events]
+repeat_window_days = 14        # same patient and type inside this window is one infection (HR005)
+poa_days = 2                   # hospital-onset needs at least this many days after admission
+count_poa = false              # present-on-admission events stay out of the numerators
+
+[spc]
+baseline_start = "2024-11"     # control limits come from these months
+baseline_end = "2025-10"
+run_length = 8                 # points in a row on one side of the center line
+trend_length = 6               # points rising or falling in a row
+limit_sigma = 3.0
+warn_sigma = 2.0
+g_min_events = 6               # fewest baseline events for a g-chart
+u_min_events = 10              # fewest baseline events for a u-chart
+
+[sir]
+confidence = 0.95
+method = "exact"               # or "mid-p"
+min_predicted = 1.0            # under this predicted count, do not interpret the SIR
+start = "2025-11"
+end = "2026-10"

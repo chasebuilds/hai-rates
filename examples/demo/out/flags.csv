@@ -1,0 +1,46 @@
+id,rule,severity,source,row,subject,message
+HR001-001,HR001,error,events,2,E00001,MRSA bacteremia on 2024-08-09 in 3W: no row for that unit and month; event left out
+HR001-002,HR001,error,events,3,E00002,C. diff on 2024-09-14 in 4N: no row for that unit and month; event left out
+HR001-003,HR001,error,events,167,E00166,MRSA bacteremia on 2026-05-12 in 6S: no row for that unit and month; event left out
+HR001-004,HR001,error,events,193,E00192,CAUTI on 2026-07-20 in 7E: no row for that unit and month; event left out
+HR002-001,HR002,error,denominators,71,REHAB 2025-08,central_line_days 422 over patient_days 379
+HR002-002,HR002,error,denominators,84,TELE 2025-10,central_line_days 892 over patient_days 876
+HR002-003,HR002,error,denominators,85,REHAB 2025-10,central_line_days 418 over patient_days 406
+HR003-001,HR003,error,events,88,E00087,VAE in TELE 2025-09 but ventilator_days is 0; event left out
+HR003-002,HR003,error,events,146,E00145,VAE in 3W 2026-03 but ventilator_days is 0; event left out
+HR003-003,HR003,error,events,180,E00179,VAE in REHAB 2026-06 but ventilator_days is 0; event left out
+HR004-001,HR004,warning,events,243,E00215,event id already used on line 216; this row is left out
+HR004-002,HR004,warning,events,244,E00162,event id already used on line 163; this row is left out
+HR004-003,HR004,warning,events,245,E00152,event id already used on line 153; this row is left out
+HR005-001,HR005,warning,events,168,E00167,CLABSI for the same patient 6 days after E00164 (window 14 days); event left out
+HR005-002,HR005,warning,events,190,E00189,C. diff for the same patient 5 days after E00186 (window 14 days); event left out
+HR005-003,HR005,warning,events,211,E00210,C. diff for the same patient 5 days after E00208 (window 14 days); event left out
+HR005-004,HR005,warning,events,218,E00217,CLABSI for the same patient 5 days after E00216 (window 14 days); event left out
+HR006-001,HR006,warning,events,10,E00009,event is 0 days after admission (POA window is under 2 days) but is counted as hospital-onset
+HR006-002,HR006,warning,events,128,E00127,event is 0 days after admission (POA window is under 2 days) but is counted as hospital-onset
+HR006-003,HR006,warning,events,155,E00154,event is 1 days after admission (POA window is under 2 days) but is counted as hospital-onset
+HR006-004,HR006,warning,events,212,E00211,event is 0 days after admission (POA window is under 2 days) but is counted as hospital-onset
+HR007-001,HR007,error,events,239,E00238,date is missing or could not be read
+HR007-002,HR007,error,events,240,E00239,date is missing or could not be read
+HR007-003,HR007,error,events,241,E00240,date is missing or could not be read
+HR007-004,HR007,error,events,242,E00241,date is missing or could not be read
+HR008-001,HR008,error,events,236,E00235,date 2026-12-15 is after the as-of date 2026-12-01; this event is left out
+HR008-002,HR008,error,events,237,E00236,date 2027-01-10 is after the as-of date 2026-12-01; this event is left out
+HR008-003,HR008,error,events,238,E00237,date 2027-02-03 is after the as-of date 2026-12-01; this event is left out
+HR009-001,HR009,error,denominators,7,TELE 2024-11,negative or not a number: patient_days; row left out
+HR009-002,HR009,error,denominators,57,REHAB 2025-06,negative or not a number: central_line_days; row left out
+HR009-003,HR009,error,denominators,92,REHAB 2025-11,negative or not a number: ventilator_days; row left out
+HR009-004,HR009,error,denominators,155,REHAB 2026-08,negative or not a number: urinary_catheter_days; row left out
+HR010-001,HR010,warning,predicted,6,MICU MRSA bacteremia,"predicted count 0.87 is under 1; the SIR is unstable, do not interpret"
+HR010-002,HR010,warning,predicted,11,SICU MRSA bacteremia,"predicted count 0.78 is under 1; the SIR is unstable, do not interpret"
+HR010-003,HR010,warning,predicted,24,TELE CLABSI,"predicted count 0.67 is under 1; the SIR is unstable, do not interpret"
+HR010-004,HR010,warning,predicted,28,REHAB CLABSI,"predicted count 0.17 is under 1; the SIR is unstable, do not interpret"
+HR010-005,HR010,warning,predicted,29,REHAB CAUTI,"predicted count 0.39 is under 1; the SIR is unstable, do not interpret"
+HR010-006,HR010,warning,predicted,31,REHAB MRSA bacteremia,"predicted count 0.35 is under 1; the SIR is unstable, do not interpret"
+HR011-001,HR011,error,denominators,56,TELE,could not read: month
+HR011-002,HR011,error,events,159,E00158,could not read: admit_date
+HR011-003,HR011,error,events,170,E00169,could not read: event_type
+HR011-004,HR011,error,events,171,E00170,could not read: poa
+HR011-005,HR011,error,events,186,E00185,could not read: event_type
+HR012-001,HR012,warning,denominators,170,REHAB 2025-04,REHAB 2025-04 already has a row on line 43; this row is left out
+HR012-002,HR012,warning,denominators,171,REHAB 2025-02,REHAB 2025-02 already has a row on line 29; this row is left out
