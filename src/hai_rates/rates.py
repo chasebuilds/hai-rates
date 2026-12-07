@@ -213,7 +213,8 @@ def make_sir(key: str, etype: str, observed: int, predicted: float, pol: Policy)
     lo, hi = count_ci(observed, pol.confidence, pol.method)
     sir = observed / predicted
     lo, hi = lo / predicted, hi / predicted
-    signal = "above" if lo > 1 else "below" if hi < 1 else ""
+    # A row under the minimum predicted count is not interpreted, so it never signals.
+    signal = "" if not reliable else "above" if lo > 1 else "below" if hi < 1 else ""
     return SirRow(key, etype, observed, predicted, sir, lo, hi, reliable, signal)
 
 

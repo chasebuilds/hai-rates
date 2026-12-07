@@ -207,6 +207,12 @@ def test_sir_below_one_when_interval_excludes_one():
     assert row.predicted == pytest.approx(20.0) and row.signal == "below"
 
 
+def test_sir_under_the_minimum_predicted_never_signals():
+    # 5 observed over 0.5 predicted: the interval excludes 1, but the row is not interpreted.
+    row = sir_for(5, 0.5)[0]
+    assert not row.reliable and row.ci_low > 1 and row.signal == ""
+
+
 def test_sir_with_zero_observed_has_zero_sir_and_an_upper_bound():
     row = sir_for(0, 3.0)[0]
     assert row.sir == 0 and row.ci_low == 0 and row.ci_high == pytest.approx(3.688879 / 3, rel=1e-5)

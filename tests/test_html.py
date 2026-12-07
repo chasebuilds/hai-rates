@@ -70,15 +70,32 @@ def test_footer_names_the_tool(html):
 
 
 def test_charts_have_labels(html):
-    assert 'aria-label="MICU CLABSI u-chart"' in html or 'aria-label="All units CLABSI u-chart"' \
+    assert 'aria-label="MICU CLABSI u-chart, ' in html or 'aria-label="All units CLABSI u-chart, ' \
         in html
     assert 'aria-label="SIR with interval by unit and event"' in html
+
+
+def test_every_header_cell_has_col_scope(html):
+    assert "<th" in html and not re.search(r"<th(?![^>]*scope=\"col\")[ >]", html)
+
+
+def test_charts_sit_in_their_own_horizontal_scroller(html):
+    assert html.count("<svg") == html.count('<div class="scroll"><svg')
 
 
 def test_control_chart_marks_baseline_and_signals(an):
     chart = next(c for c in an.u_charts if c.computed and c.monitoring_signals)
     svg = control_chart(chart)
     assert "baseline period" in svg and 'class="dot sig"' in svg and "<svg" in svg
+    # every signal after the baseline is named in text, not only coloured red
+    note = svg.split('<p class="note">')[1]
+    assert all(p.label in note for p in chart.monitoring_signals)
+
+
+def test_rate_header_follows_confidence():
+    an90 = run(year_denoms("MICU", 14), [event("E1", unit="MICU")], [],
+               policy(confidence=0.9))
+    assert ">90% CI<" in to_html(an90) and ">95% CI<" not in to_html(an90)
 
 
 def test_control_chart_uncomputed_is_a_note(an):

@@ -39,6 +39,11 @@ def rate_line(r: RateRow) -> list[str]:
 RATE_HEADERS = ["Event", "Events", "Exposure days", "Rate", "95% CI", "Per 10,000 pt days"]
 
 
+def rate_headers(confidence: float) -> list[str]:
+    """RATE_HEADERS with the interval column named for the confidence actually used."""
+    return [f"{confidence:.0%} CI" if h == "95% CI" else h for h in RATE_HEADERS]
+
+
 def sir_note(r: SirRow) -> str:
     if not r.reliable:
         return "do not interpret"
@@ -108,7 +113,8 @@ def to_text(an: Analysis, limit: int | None = 12) -> str:
            f"  Flags                             {t['flags']:,} ({t['errors']:,} error, "
            f"{t['warnings']:,} warning)", ""]
     out += ["Hospital rates (all units)",
-            *table(RATE_HEADERS, [rate_line(r) for r in an.hospital]), ""]
+            *table(rate_headers(an.policy.confidence), [rate_line(r) for r in an.hospital]),
+            ""]
     out += ["  Device-associated events (CLABSI, CAUTI, VAE) are per 1,000 device days of the "
             "matching device;", "  C. diff and MRSA bacteremia are per 10,000 patient days.", ""]
     units = sorted({r.key for r in an.unit_rates})
@@ -199,6 +205,7 @@ def to_json(an: Analysis) -> str:
                    "count_poa": pol.count_poa, "run_length": pol.run_length,
                    "trend_length": pol.trend_length, "limit_sigma": pol.limit_sigma,
                    "warn_sigma": pol.warn_sigma, "g_min_events": pol.g_min_events,
+                   "u_min_events": pol.u_min_events,
                    "confidence": pol.confidence, "method": pol.method,
                    "min_predicted": pol.min_predicted,
                    "baseline_start": iso(an.baseline[0]), "baseline_end": iso(an.baseline[1])},

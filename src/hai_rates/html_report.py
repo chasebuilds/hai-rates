@@ -11,10 +11,10 @@ from hai_rates.quality import RULES
 from hai_rates.rates import ALL_UNITS, RateRow, SirRow
 from hai_rates.reports import (
     NOTE,
-    RATE_HEADERS,
     SIR_HEADERS,
     chart_name,
     monitoring_signals,
+    rate_headers,
     rate_line,
     signal_text,
     sir_line,
@@ -104,6 +104,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
 .ref{stroke:var(--bad);stroke-width:1;stroke-dasharray:4 3}
 .chartbox{margin-bottom:14px}
 .chartbox h3{font-size:14px;margin:0 0 4px}
+.scroll>svg{display:block;min-width:640px}
 """
 
 JS = """
@@ -147,7 +148,7 @@ def _rows(cells: list[list[str]], left: int = 1) -> str:
 
 
 def _table(headers: list[str], cells: list[list[str]], left: int = 1) -> str:
-    head = "".join(f'<th class="{"" if i < left else "n"}">{_e(h)}</th>'
+    head = "".join(f'<th scope="col" class="{"" if i < left else "n"}">{_e(h)}</th>'
                    for i, h in enumerate(headers))
     return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead>'
             f"<tbody>{_rows(cells, left)}</tbody></table></div>")
@@ -196,8 +197,15 @@ def control_chart(c: Chart) -> str:
 
     unit = "days between events" if c.kind == "g" else (
         "per 10,000 patient days" if c.scale == 10000 else "per 1,000 device days")
-    parts = [f'<svg viewBox="0 0 {w} {h}" width="100%" role="img" aria-label="{_e(title)}" '
-             'xmlns="http://www.w3.org/2000/svg">']
+    flagged = c.monitoring_signals
+    # Signals are named in text as well as drawn in red, so colour is not the only cue.
+    listed = "; ".join(f"{p.label} ({', '.join(f'{r} {s}' for r, s in p.signals)})"
+                       for p in flagged)
+    sig = (f" {len(flagged)} signal{'s' if len(flagged) != 1 else ''} after the baseline: "
+           f"{listed}." if flagged else "")
+    label = f"{title}, {n} points.{sig or ' No signals after the baseline.'}"
+    parts = [f'<div class="scroll"><svg viewBox="0 0 {w} {h}" width="100%" role="img" '
+             f'aria-label="{_e(label)}" xmlns="http://www.w3.org/2000/svg">']
     base_idx = [i for i, p in enumerate(pts) if p.baseline]
     if base_idx:
         x0, x1 = x(base_idx[0]), x(base_idx[-1])
@@ -230,15 +238,12 @@ def control_chart(c: Chart) -> str:
             tip += f" ({signal_text(p, c)})"
         parts.append(f'<circle class="{cls}" cx="{x(i):.1f}" cy="{y(p.value):.1f}" '
                      f'r="{4 if p.signals else 2.6}"><title>{_e(tip)}</title></circle>')
-    parts.append(f'<text class="muted" x="{left}" y="12">{_e(unit)}</text></svg>')
-    flagged = [p for p in c.monitoring_signals]
+    parts.append(f'<text class="muted" x="{left}" y="12">{_e(unit)}</text></svg></div>')
     note = (f"center {c.center:.2f}, limits {c.points[0].lcl:.2f} to {c.points[0].ucl:.2f} "
             f"({c.baseline[0]:%Y-%m} to {c.baseline[1]:%Y-%m} baseline shaded)"
             if c.kind == "g" else
             f"center {c.center:.2f}; limits are drawn per month because exposure changes; "
             f"baseline {c.baseline[0]:%Y-%m} to {c.baseline[1]:%Y-%m} is shaded")
-    sig = (f" {len(flagged)} signal{'s' if len(flagged) != 1 else ''} after the baseline."
-           if flagged else "")
     return (f'<div class="chartbox"><h3>{_e(title)}</h3>{"".join(parts)}'
             f'<p class="note">{_e(note)}.{_e(sig)}</p></div>')
 
@@ -272,7 +277,7 @@ def sir_chart(rows: list[SirRow]) -> str:
             f'y1="{yy}" y2="{yy}"/><circle class="{cls}" cx="{x(r.sir or 0):.1f}" cy="{yy}" '
             f'r="4"><title>{_e(tip)}</title></circle>')
     parts.append("</svg>")
-    return "".join(parts)
+    return f'<div class="scroll">{"".join(parts)}</div>'
 
 
 def headline_charts(an: Analysis) -> list[Chart]:
@@ -286,9 +291,9 @@ def headline_charts(an: Analysis) -> list[Chart]:
     return out[:2]
 
 
-def _rate_table(rows: list[RateRow], name: str) -> str:
+def _rate_table(rows: list[RateRow], name: str, confidence: float) -> str:
     cells = [[r.key, *rate_line(r)] for r in rows if r.events or r.exposure]
-    return _table([name, *RATE_HEADERS], cells, 2)
+    return _table([name, *rate_headers(confidence)], cells, 2)
 
 
 def _trend_table(an: Analysis) -> str:
@@ -332,8 +337,10 @@ def _rule_table(an: Analysis) -> str:
         rows.append(f'<tr><td class="mono">{rule}</td><td>{_e(title)}</td>'
                     f'<td><span class="sev {sev}">{sev}</span></td>'
                     f'<td class="n">{n}</td></tr>')
-    return ('<div class="scroll"><table><thead><tr><th>Rule</th><th>What</th><th>Severity</th>'
-            f'<th class="n">Flags</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+    return ('<div class="scroll"><table><thead><tr><th scope="col">Rule</th>'
+            '<th scope="col">What</th><th scope="col">Severity</th>'
+            f'<th scope="col" class="n">Flags</th></tr></thead><tbody>{"".join(rows)}</tbody>'
+            "</table></div>")
 
 
 def _flag_table(an: Analysis) -> str:
@@ -347,8 +354,9 @@ def _flag_table(an: Analysis) -> str:
         f'<td class="mono">{_e(f.subject)}</td><td class="detail">{_e(f.message)}</td></tr>'
         for f in an.flags)
     return (f'<div class="filters" id="rfilter">{buttons}</div><div class="scroll">'
-            '<table id="flagtable"><thead><tr><th>ID</th><th>Severity</th><th>Flag</th>'
-            '<th>Where</th><th>Subject</th><th>Detail</th></tr>'
+            '<table id="flagtable"><thead><tr><th scope="col">ID</th><th scope="col">Severity'
+            '</th><th scope="col">Flag</th><th scope="col">Where</th><th scope="col">Subject'
+            '</th><th scope="col">Detail</th></tr>'
             f'</thead><tbody>{rows}</tbody></table></div>')
 
 
@@ -394,11 +402,11 @@ def to_html(an: Analysis) -> str:
 <div class="panel"><h2>Hospital rates</h2>
 <p class="note">Device-associated events per 1,000 device days of the matching device; C. diff
 and MRSA bacteremia per 10,000 patient days. Intervals are {pol.method}
-{pol.confidence:.0%} Poisson.</p>{_rate_table(an.hospital, "Scope")}</div>
+{pol.confidence:.0%} Poisson.</p>{_rate_table(an.hospital, "Scope", pol.confidence)}</div>
 </section>
 <section id="rates">
-<div class="panel"><h2>By unit</h2>{_rate_table(an.unit_rates, "Unit")}</div>
-<div class="panel"><h2>By unit type</h2>{_rate_table(an.type_rates, "Type")}</div>
+<div class="panel"><h2>By unit</h2>{_rate_table(an.unit_rates, "Unit", pol.confidence)}</div>
+<div class="panel"><h2>By unit type</h2>{_rate_table(an.type_rates, "Type", pol.confidence)}</div>
 <div class="panel"><h2>Device utilization ratio</h2>
 <p class="note">Device days divided by patient days.</p>{_dur_table(an)}</div>
 <div class="panel"><h2>Quarterly trend</h2>{_trend_table(an)}</div>

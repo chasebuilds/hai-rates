@@ -26,6 +26,7 @@
     "limit_sigma": 3.0,
     "warn_sigma": 2.0,
     "g_min_events": 6,
+    "u_min_events": 10,
     "confidence": 0.95,
     "method": "exact",
     "min_predicted": 1.0,
